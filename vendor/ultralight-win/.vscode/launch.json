@@ -1,0 +1,295 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "12-web-browser",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/12-web-browser/12-web-browser.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/12-web-browser"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/12-web-browser/12-web-browser.app/Contents/MacOS/12-web-browser",
+        "cwd": "${workspaceFolder}/build/out/Samples/12-web-browser/12-web-browser.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/12-web-browser/12-web-browser",
+        "cwd": "${workspaceFolder}/build/out/Samples/12-web-browser"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "01-render-to-png",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/01-render-to-png/01-render-to-png.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/01-render-to-png"
+      },
+      "osx": {
+        "type": "lldb",
+        "program": "${workspaceFolder}/build/out/Samples/01-render-to-png/01-render-to-png",
+        "cwd": "${workspaceFolder}/build/out/Samples/01-render-to-png"
+      },
+      "linux": {
+        "type": "lldb",
+        "program": "${workspaceFolder}/build/out/Samples/01-render-to-png/01-render-to-png",
+        "cwd": "${workspaceFolder}/build/out/Samples/01-render-to-png"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "01-render-to-png-c",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/01-render-to-png-c/01-render-to-png-c.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/01-render-to-png-c"
+      },
+      "osx": {
+        "type": "lldb",
+        "program": "${workspaceFolder}/build/out/Samples/01-render-to-png-c/01-render-to-png-c",
+        "cwd": "${workspaceFolder}/build/out/Samples/01-render-to-png-c"
+      },
+      "linux": {
+        "type": "lldb",
+        "program": "${workspaceFolder}/build/out/Samples/01-render-to-png-c/01-render-to-png-c",
+        "cwd": "${workspaceFolder}/build/out/Samples/01-render-to-png-c"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "02-basic-app",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/02-basic-app/02-basic-app.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/02-basic-app"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/02-basic-app/02-basic-app.app/Contents/MacOS/02-basic-app",
+        "cwd": "${workspaceFolder}/build/out/Samples/02-basic-app/02-basic-app.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/02-basic-app/02-basic-app",
+        "cwd": "${workspaceFolder}/build/out/Samples/02-basic-app"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "03-panel-layouts",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/03-panel-layouts/03-panel-layouts.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/03-panel-layouts"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/03-panel-layouts/03-panel-layouts.app/Contents/MacOS/03-panel-layouts",
+        "cwd": "${workspaceFolder}/build/out/Samples/03-panel-layouts/03-panel-layouts.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/03-panel-layouts/03-panel-layouts",
+        "cwd": "${workspaceFolder}/build/out/Samples/03-panel-layouts"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "04-data-bindings",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/04-data-bindings/04-data-bindings.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/04-data-bindings"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/04-data-bindings/04-data-bindings.app/Contents/MacOS/04-data-bindings",
+        "cwd": "${workspaceFolder}/build/out/Samples/04-data-bindings/04-data-bindings.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/04-data-bindings/04-data-bindings",
+        "cwd": "${workspaceFolder}/build/out/Samples/04-data-bindings"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "05-javascript-bridge",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/05-javascript-bridge/05-javascript-bridge.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/05-javascript-bridge"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/05-javascript-bridge/05-javascript-bridge.app/Contents/MacOS/05-javascript-bridge",
+        "cwd": "${workspaceFolder}/build/out/Samples/05-javascript-bridge/05-javascript-bridge.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/05-javascript-bridge/05-javascript-bridge",
+        "cwd": "${workspaceFolder}/build/out/Samples/05-javascript-bridge"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "06-dom-api",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/06-dom-api/06-dom-api.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/06-dom-api"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/06-dom-api/06-dom-api.app/Contents/MacOS/06-dom-api",
+        "cwd": "${workspaceFolder}/build/out/Samples/06-dom-api/06-dom-api.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/06-dom-api/06-dom-api",
+        "cwd": "${workspaceFolder}/build/out/Samples/06-dom-api"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "07-file-loading",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/07-file-loading/07-file-loading.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/07-file-loading"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/07-file-loading/07-file-loading.app/Contents/MacOS/07-file-loading",
+        "cwd": "${workspaceFolder}/build/out/Samples/07-file-loading/07-file-loading.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/07-file-loading/07-file-loading",
+        "cwd": "${workspaceFolder}/build/out/Samples/07-file-loading"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "08-intro-to-c-api",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/08-intro-to-c-api/08-intro-to-c-api.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/08-intro-to-c-api"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/08-intro-to-c-api/08-intro-to-c-api.app/Contents/MacOS/08-intro-to-c-api",
+        "cwd": "${workspaceFolder}/build/out/Samples/08-intro-to-c-api/08-intro-to-c-api.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/08-intro-to-c-api/08-intro-to-c-api",
+        "cwd": "${workspaceFolder}/build/out/Samples/08-intro-to-c-api"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "09-opengl-integration",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/09-opengl-integration/09-opengl-integration.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/09-opengl-integration"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/09-opengl-integration/09-opengl-integration.app/Contents/MacOS/09-opengl-integration",
+        "cwd": "${workspaceFolder}/build/out/Samples/09-opengl-integration/09-opengl-integration.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/09-opengl-integration/09-opengl-integration",
+        "cwd": "${workspaceFolder}/build/out/Samples/09-opengl-integration"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "10-native-look-and-feel",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/10-native-look-and-feel/10-native-look-and-feel.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/10-native-look-and-feel"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/10-native-look-and-feel/10-native-look-and-feel.app/Contents/MacOS/10-native-look-and-feel",
+        "cwd": "${workspaceFolder}/build/out/Samples/10-native-look-and-feel/10-native-look-and-feel.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/10-native-look-and-feel/10-native-look-and-feel",
+        "cwd": "${workspaceFolder}/build/out/Samples/10-native-look-and-feel"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    },
+    {
+      "name": "11-multi-window",
+      "request": "launch",
+      "type": "lldb",
+      "windows": {
+        "type": "cppvsdbg",
+        "program": "${workspaceFolder}/build/out/Samples/11-multi-window/11-multi-window.exe",
+        "cwd": "${workspaceFolder}/build/out/Samples/11-multi-window"
+      },
+      "osx": {
+        "program": "${workspaceFolder}/build/out/Samples/11-multi-window/11-multi-window.app/Contents/MacOS/11-multi-window",
+        "cwd": "${workspaceFolder}/build/out/Samples/11-multi-window/11-multi-window.app/Contents/MacOS"
+      },
+      "linux": {
+        "program": "${workspaceFolder}/build/out/Samples/11-multi-window/11-multi-window",
+        "cwd": "${workspaceFolder}/build/out/Samples/11-multi-window"
+      },
+      "args": [],
+      "stopAtEntry": false,
+      "environment": [],
+      "externalConsole": false
+    }
+  ]
+}

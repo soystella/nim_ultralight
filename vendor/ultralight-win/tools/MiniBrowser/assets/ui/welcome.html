@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>MiniBrowser</title>
+    <style>
+      /* MiniBrowser's start page. It commits to one dark look (the way a themed start page
+         does in any desktop browser) and runs no script, so it renders the same with
+         JavaScript disabled in config.ini. Native code marks the root element with
+         `has-remote-inspector` / `has-render-trace` classes for the features this build
+         includes; the shortcut rows that need them stay hidden otherwise. */
+      :root {
+        --text: #eeeef2;
+        --muted: #97979f;
+        --panel: rgba(255, 255, 255, 0.045);
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+        --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.5);
+      }
+
+      html, body {
+        margin: 0;
+      }
+
+      /* The engine resolves the generic font families below to each platform's default
+         browser fonts (eg, Segoe UI on Windows, Helvetica on macOS). */
+      body {
+        min-height: 100vh;
+        background: #131315;
+        color: var(--text);
+        font-family: sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+        cursor: default;
+        -webkit-user-select: none;
+        overflow-x: hidden;
+      }
+
+      /* One gap separates every section; the sections carry no vertical margins of
+         their own, so the rhythm stays even as rows appear or disappear. */
+      main {
+        position: relative;
+        min-height: 100vh;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 44px;
+        padding: 24px 32px;
+        text-align: center;
+      }
+
+      .intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* ---- Hero art ------------------------------------------------------ */
+
+      /* The mark is drawn twice: once sharp, once blurred and screened on top, which is
+         what makes the line art glow. */
+      .hero {
+        position: relative;
+        flex: none;
+        width: min(18vh, 132px);
+        height: min(18vh, 132px);
+        margin: 0 0 4px;
+      }
+
+      .hero svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .hero .bloom {
+        filter: blur(11px);
+        mix-blend-mode: screen;
+        opacity: 0.45;
+      }
+
+      /* ---- Content ------------------------------------------------------- */
+
+      /* The wordmark stays thin to match the mark's hairline strokes. */
+      h1 {
+        margin: 0 0 4px;
+        font-size: clamp(2.2rem, 4.5vw, 3rem);
+        font-weight: 200;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+        color: rgba(238, 238, 242, 0.72);
+        text-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
+      }
+
+      .tagline {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+        max-width: 760px;
+      }
+
+      @media (max-width: 720px) {
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        padding: 12px 12px 8px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                    box-shadow 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                    border-color 160ms ease-out;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-pop);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+
+      .card:active {
+        transform: translateY(0);
+        box-shadow: var(--shadow);
+      }
+
+      .chip {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #b9b9c2;
+        transition: box-shadow 160ms ease-out;
+      }
+
+      .card:hover .chip {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07);
+      }
+
+      .name {
+        display: block;
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+
+      .host {
+        display: block;
+        color: var(--muted);
+        font-size: 0.75rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ---- Shortcuts ----------------------------------------------------- */
+
+      /* The whole section reads as secondary: one opacity fades the heading, key chips,
+         and text together. */
+      .shortcuts {
+        width: 100%;
+        max-width: 760px;
+        text-align: left;
+        opacity: 0.55;
+      }
+
+      .shortcuts h2 {
+        margin: 0 0 14px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* The shortcut list sits directly on the page ground, no panel of its own. */
+      .rows {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 32px;
+      }
+
+      @media (max-width: 720px) {
+        .rows { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 7px 0;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+
+      .row b {
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      kbd {
+        flex: none;
+        display: inline-grid;
+        place-items: center;
+        min-width: 30px;
+        height: 24px;
+        padding: 0 7px;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+      }
+
+      kbd svg { display: block; }
+
+      /* Rows for build-dependent features stay hidden until native code marks the root. */
+      .needs-remote-inspector,
+      .needs-render-trace { display: none; }
+
+      .has-remote-inspector .needs-remote-inspector,
+      .has-render-trace .needs-render-trace { display: flex; }
+
+      .hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+
+      code {
+        font-family: monospace;
+        font-size: 0.75rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 4px;
+        padding: 1px 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The mark: an orb with two glass shards, each drawn with its back edge and side
+         struts clipped to the face so the depth only reads inside the glass. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-upper"><polygon points="49,-109 -74,17 -11,13"/></clipPath>
+        <clipPath id="clip-lower"><polygon points="-44,110 81,-15 11,-13"/></clipPath>
+        <symbol id="mark" viewBox="-150 -150 300 300">
+          <circle r="130" fill="#e2def4" fill-opacity="0.01"
+                  stroke="#ffffff" stroke-opacity="0.33" stroke-width="1.4"/>
+          <g clip-path="url(#clip-upper)">
+            <rect x="-200" y="-200" width="400" height="400" fill="#ffffff" fill-opacity="0.02"/>
+            <g fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="0.9"
+               stroke-linejoin="round">
+              <polygon points="48.8,-93 -74.2,33 -11.2,29"/>
+              <path d="M49 -109 L48.8 -93 M-74 17 L-74.2 33 M-11 13 L-11.2 29"/>
+            </g>
+          </g>
+          <polygon points="49,-109 -74,17 -11,13" fill="none"
+                   stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" stroke-linejoin="round"/>
+          <g clip-path="url(#clip-lower)">
+            <rect x="-200" y="-200" width="400" height="400" fill="#ffffff" fill-opacity="0.02"/>
+            <g fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="0.9"
+               stroke-linejoin="round">
+              <polygon points="-44.2,126 80.8,1 10.8,3"/>
+              <path d="M-44 110 L-44.2 126 M81 -15 L80.8 1 M11 -13 L10.8 3"/>
+            </g>
+          </g>
+          <polygon points="-44,110 81,-15 11,-13" fill="none"
+                   stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.4" stroke-linejoin="round"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <main>
+      <header class="intro">
+        <div class="hero" aria-hidden="true">
+          <svg><use href="#mark"/></svg>
+          <svg class="bloom"><use href="#mark"/></svg>
+        </div>
+        <h1>MiniBrowser</h1>
+        <p class="tagline">Type a URL or search terms in the address bar to get started.</p>
+      </header>
+
+      <nav class="cards">
+        <a class="card" href="https://en.wikipedia.org">
+          <span class="chip">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7 C10 5.4, 7.4 5, 4.8 5.4 L4.8 18.6 C7.4 18.2, 10 18.6, 12 20.2
+                       C14 18.6, 16.6 18.2, 19.2 18.6 L19.2 5.4 C16.6 5, 14 5.4, 12 7 Z"/>
+              <path d="M12 7 L12 20.2"/>
+            </svg>
+          </span>
+          <span class="name">Wikipedia</span>
+          <span class="host">en.wikipedia.org</span>
+        </a>
+        <a class="card" href="https://news.ycombinator.com">
+          <span class="chip">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 13 L12 7.5 L17.5 13"/>
+              <path d="M6.5 18 L12 12.5 L17.5 18"/>
+            </svg>
+          </span>
+          <span class="name">Hacker News</span>
+          <span class="host">news.ycombinator.com</span>
+        </a>
+        <a class="card" href="https://developer.mozilla.org">
+          <span class="chip">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.5 4.5 C7.5 4.5, 8 7.5, 8 9 C8 10.8, 6.2 12, 5 12
+                       C6.2 12, 8 13.2, 8 15 C8 16.5, 7.5 19.5, 9.5 19.5"/>
+              <path d="M14.5 4.5 C16.5 4.5, 16 7.5, 16 9 C16 10.8, 17.8 12, 19 12
+                       C17.8 12, 16 13.2, 16 15 C16 16.5, 16.5 19.5, 14.5 19.5"/>
+            </svg>
+          </span>
+          <span class="name">MDN Web Docs</span>
+          <span class="host">developer.mozilla.org</span>
+        </a>
+        <a class="card" href="https://ultralig.ht">
+          <span class="chip">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+              <ellipse cx="12" cy="12" rx="8.6" ry="3.3" transform="rotate(-24 12 12)"/>
+              <circle cx="19.8" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <span class="name">Ultralight</span>
+          <span class="host">ultralig.ht</span>
+        </a>
+      </nav>
+
+      <section class="shortcuts">
+        <h2>Shortcuts</h2>
+        <div class="rows">
+          <div class="row">
+            <kbd title="Toolbar button">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                   stroke-width="1.2" stroke-linejoin="round">
+                <path d="M2.5 5 L8 2.5 L13.5 5 L8 7.5 Z"/>
+                <path d="M2.5 8 L8 10.5 L13.5 8 M2.5 11 L8 13.5 L13.5 11"/>
+              </svg>
+            </kbd>
+            <span><b>Web Inspector</b>, docked below the page.</span>
+          </div>
+          <div class="row needs-remote-inspector">
+            <kbd>F2</kbd>
+            <span><b>Remote inspector</b> on port 7676. Other Ultralight apps connect at
+              <code>inspector://127.0.0.1:7676</code>.</span>
+          </div>
+          <div class="row"><kbd>F3</kbd><span><b>Compositor layers</b>, drawn over the page.</span></div>
+          <div class="row"><kbd>F4</kbd><span><b>Memory statistics</b>, printed to the console.</span></div>
+          <div class="row"><kbd>F5</kbd><span><b>Purge memory</b>: drop every renderer cache.</span></div>
+          <div class="row needs-render-trace">
+            <kbd>F6</kbd>
+            <span><b>Render trace</b>, start and stop. Open the file printed to the console at
+              <code>ui.perfetto.dev</code>.</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="hint">
+        Local pages in the <code>assets</code> folder load as <code>file:///name.html</code>.
+        Renderer, window, font, and media settings live in <code>config.ini</code>.
+      </p>
+    </main>
+  </body>
+</html>

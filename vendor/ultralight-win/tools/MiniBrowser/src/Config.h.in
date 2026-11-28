@@ -1,0 +1,11 @@
+#pragma once
+
+// MiniBrowser configuration header, generated from Config.h.in by CMake.
+// Change the CMake options or Config.h.in to change these settings.
+
+// Comment this out to disable the toolbar
+#define ENABLE_TOOLBAR
+
+// Initial URL to load. Configured via CMake and overridable with:
+// cmake -DDEFAULT_PAGE_URL="your_url_here"
+#define DEFAULT_PAGE_URL "@DEFAULT_PAGE_URL@"

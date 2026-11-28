@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>MiniBrowser Toolbar</title>
+    <style>
+      /* The toolbar strip. It follows the OS light/dark theme and paints its own opaque
+         ground (the strip renders on CPU-only windows too, which have no backdrop
+         material). This page runs no script; native code drives it through the DOM API. */
+      :root {
+        --bg: #f3f3f6;
+        --field: #ffffff;
+        --text: #1e1e24;
+        --muted: #5d5d68;
+        --border: rgba(30, 30, 36, 0.12);
+        --accent: #6d6d78;
+        --sel: rgba(30, 30, 36, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1c20;
+          --field: #26262b;
+          --text: #e8e8ec;
+          --muted: #a0a0aa;
+          --border: rgba(255, 255, 255, 0.1);
+          --accent: #b4b4be;
+          --sel: rgba(255, 255, 255, 0.1);
+        }
+      }
+
+      html, body {
+        margin: 0;
+        height: 100%;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        box-sizing: border-box;
+        padding: 0 10px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-family: sans-serif;
+        font-size: 13px;
+        cursor: default;
+        -webkit-user-select: none;
+        overflow: hidden;
+      }
+
+      .tool-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        color: var(--muted);
+        flex-shrink: 0;
+        transition: background-color 120ms ease-out, color 120ms ease-out;
+      }
+
+      .tool-btn:hover { background: var(--sel); color: var(--text); }
+
+      .tool-btn.disabled {
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .tool-btn svg { display: block; }
+
+      #stop { display: none; }
+
+      #address {
+        flex: 1;
+        min-width: 0;
+        height: 30px;
+        margin: 0 6px;
+        padding: 0 14px;
+        font: inherit;
+        color: var(--text);
+        background: var(--field);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        outline: none;
+        -webkit-user-select: text;
+        transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+      }
+
+      #address:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--sel);
+      }
+
+      #address::selection {
+        background: rgba(127, 127, 138, 0.35);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tool-btn disabled" id="back">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="tool-btn disabled" id="forward">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path d="M6 3 L11 8 L6 13" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="tool-btn" id="refresh">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path d="M13 8 a5 5 0 1 1 -1.5 -3.5 M11.5 1.5 V4.5 H8.5" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="tool-btn" id="stop">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <input id="address" type="text" spellcheck="false">
+    <div class="tool-btn" id="toggle-tools">
+      <svg width="16" height="16" viewBox="0 0 16 16">
+        <path d="M2.5 5 L8 2.5 L13.5 5 L8 7.5 Z" fill="none" stroke="currentColor"
+              stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M2.5 8 L8 10.5 L13.5 8 M2.5 11 L8 13.5 L13.5 11" fill="none"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </body>
+</html>
