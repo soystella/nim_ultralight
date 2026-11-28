@@ -1,0 +1,9 @@
+nimcache/
+.nimcache*/
+build/
+*.exe
+*.o
+*.so
+*.dll
+*.dylib
+*.7z
