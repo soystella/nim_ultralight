@@ -1,0 +1,4 @@
+The files under this directory are compiled/derived shader programs for the
+Ultralight library. They are NOT covered by the Zlib license of the
+surrounding source tree. They are proprietary to Ultralight, Inc. and are
+licensed only for use with the Ultralight library.
